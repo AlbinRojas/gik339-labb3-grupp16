@@ -71,7 +71,7 @@ app.post('/tasks', (req, res) => {
   const {title, dueDate} = req.body ?? {};
 
   if (typeof title !== 'string' || title.trim() === '') {
-    return res.status(422).json({error: 'title är obligatioriskt'});
+    return res.status(422).json({error: 'title är obligatoriskt'});
   }
 
   const newTask = {
