@@ -34,6 +34,15 @@ const tasks = []; // ändra inte namnet på denna variabel
  * Konfigurera servern så att den kan ta emot data i JSON-format.
  * Skriv din kod här nedanför: ** */
 
+const express = require('express');
+
+const app = express();
+app.use(express.json());
+
+app.listen(PORT, () => {
+  console.log(`Servern kör på port ${PORT}`)
+});
+
 
 /* ** Uppgift 2:
  * Skapa endpointen GET /tasks.
@@ -56,7 +65,26 @@ app.get('/tasks', (req, res) => {
  * Annars ska servern svara med den skapade uppgiften och en statuskod som visar att något har skapats.
  *
  * Skriv din kod här nedanför: ** */
+const {title, dueDate} = req.body ?? {};
 
+if (typeof title !== 'string' || title.trim() === '') {
+  return res.status(422).json({error: 'title är obligatioriskt'});
+}
+
+function nextId() {
+  const n = tasks.length + 1;
+  return String(n).padStart(3, '0');
+}
+
+const newTask = {
+  id: nextId(),
+  title: title.trim(),
+  dueDate: dueDate ?? null,
+  done: false,
+}
+
+tasks.push(newTask);
+return res.status(201).json(newTask);
 /* ** Uppgift 4:
  * Skapa en GET-endpoint för att hämta *en* task.
  * Id för önskad task ska tas emot som en url-parameter.
