@@ -34,15 +34,6 @@ const tasks = []; // ändra inte namnet på denna variabel
  * Konfigurera servern så att den kan ta emot data i JSON-format.
  * Skriv din kod här nedanför: ** */
 
-const express = require('express');
-
-const app = express();
-app.use(express.json());
-
-app.listen(PORT, () => {
-  console.log(`Servern kör på port ${PORT}`)
-});
-
 
 /* ** Uppgift 2:
  * Skapa endpointen GET /tasks.
