@@ -42,8 +42,6 @@ app.use(express.json());
 app.listen(PORT, () => {
   console.log(`Servern kör på port ${PORT}`)
 });
-
-
 /* ** Uppgift 2:
  * Skapa endpointen GET /tasks.
  * Svaret ska bestå av hela tasks-arrayen, dvs. *alla* tasks.
@@ -65,26 +63,26 @@ app.get('/tasks', (req, res) => {
  * Annars ska servern svara med den skapade uppgiften och en statuskod som visar att något har skapats.
  *
  * Skriv din kod här nedanför: ** */
-const {title, dueDate} = req.body ?? {};
+app.post('/tasks', (req, res) => {
 
-if (typeof title !== 'string' || title.trim() === '') {
-  return res.status(422).json({error: 'title är obligatioriskt'});
-}
 
-function nextId() {
-  const n = tasks.length + 1;
-  return String(n).padStart(3, '0');
-}
+  const {title, dueDate} = req.body ?? {};
 
-const newTask = {
-  id: nextId(),
-  title: title.trim(),
-  dueDate: dueDate ?? null,
-  done: false,
-}
+  if (typeof title !== 'string' || title.trim() === '') {
+    return res.status(422).json({error: 'title är obligatioriskt'});
+  }
 
-tasks.push(newTask);
-return res.status(201).json(newTask);
+  const newTask = {
+    id: nextId(),
+    title: title.trim(),
+    dueDate: dueDate ?? null,
+    done: false,
+  }
+
+  tasks.push(newTask);
+  return res.status(201).json(newTask);
+});
+
 /* ** Uppgift 4:
  * Skapa en GET-endpoint för att hämta *en* task.
  * Id för önskad task ska tas emot som en url-parameter.
